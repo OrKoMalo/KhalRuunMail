@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Ark’Neth Protocol v0.7 — Decodificación</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+      :root{--bg:#030306; --accent:#a16ad6; --danger:#c35600; --muted:#9a9a9a;}
+      body{margin:0; min-height:100vh; font-family:"Times New Roman", serif; background:radial-gradient(circle at 10% 10%, rgba(17,7,20,0.7), #010103 40%);}
+      .wrap{display:flex; align-items:center; justify-content:center; padding:36px;}
+      .card{width:100%; max-width:840px; padding:26px; background:linear-gradient(180deg, rgba(8,6,10,0.95), rgba(12,10,14,0.95)); border-radius:10px; border:1px solid rgba(60,30,60,0.14); box-shadow:0 20px 60px rgba(40,8,60,0.45);}
+      h1{color:var(--accent); text-align:center; letter-spacing:2px; margin:0 0 10px 0;}
+      pre{background:#060406; color:#eee; padding:18px; border-radius:6px; font-family:"Courier New", monospace; white-space:pre-wrap; line-height:1.5; border:1px dashed rgba(60,30,60,0.12);}
+      .warn{color:var(--danger); text-align:center; margin-top:12px;}
+      .center{display:flex; gap:12px; justify-content:center; margin-top:18px;}
+      .btn{padding:10px 14px; border-radius:6px; background:linear-gradient(90deg,#4a2a53,#7b2f84); color:#fff; font-weight:700; text-decoration:none;}
+      .small{color:var(--muted); text-align:center; margin-top:14px;}
+      /* Glitch animation on load */
+      .glitchWrap{position:relative; overflow:hidden;}
+      @keyframes flicker {
+        0% {opacity:1; transform:translateY(0);}
+        8% {opacity:0.6; transform:translateY(-1px);}
+        14% {opacity:1; transform:translateY(0);}
+        100% {opacity:1;}
+      }
+      .glow{animation:flicker 2.2s ease-in-out both;}
+      /* quick screen-shake effect when "decode" happens */
+      .shake { animation: shakeit 0.45s; }
+      @keyframes shakeit {
+        0% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px);} 60% { transform: translateX(-2px);} 80% { transform: translateX(2px);} 100% { transform: translateX(0);}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card" id="card">
+        <h1>⟦INICIO DE DECODIFICACIÓN⟧</h1>
+        <div class="glitchWrap">
+          <pre id="decoded">
+“...el nombre fue pronunciado antes de que existiera la voz...”
+
+“Khal’Ruun... aquel que respira entre los números,
+cuyos ojos se abren donde las mentes duermen.”
+
+“No hay distancia entre los planos,
+solo el eco que se repite en cada pensamiento.”
+
+(Error de traducción — símbolo no reconocido: Ϟ)
+
+“Los que miraron su reflejo quedaron atrapados en la forma del reflejo.
+Los que esperaron… lo escucharon.”
+
+“Nada escapa al eco del Vacío.
+Lo que ves no está aquí.
+Lo que tocas, no te pertenece.”
+
+“Khal’Ruun está en todas las capas,
+en el código, en la piedra, en la mente.”
+
+(Advertencia del decodificador: la lectura prolongada puede alterar la percepción sensorial.)
+          </pre>
+        </div>
+
+        <div class="center">
+          <a class="btn" id="btnMute" href="#" role="button">Reproducir ambiente</a>
+          <a class="btn" id="btnClose" href="#" role="button">Cerrar decodificador</a>
+        </div>
+
+        <div class="warn" id="warn">[ADVERTENCIA] Archivo inestable — cierre recomendado</div>
+        <div class="small">⟦FIN DE DECODIFICACIÓN⟧</div>
+      </div>
+    </div>
+
+    <!-- audio file: pon aquí 'ambient.mp3' (o ambient.ogg) en la misma carpeta -->
+    <audio id="amb" preload="auto">
+      <source src="ambient.mp3" type="audio/mpeg">
+      <source src="ambient.ogg" type="audio/ogg">
+      <!-- si no existe, la página simplemente no reproducirá sonido -->
+    </audio>
+
+    <script>
+      // Interactividad y efectos: reproducir audio cuando el jugador pulse "Reproducir ambiente"
+      const amb = document.getElementById('amb');
+      const btn = document.getElementById('btnMute');
+      const closeBtn = document.getElementById('btnClose');
+      const card = document.getElementById('card');
+
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        // reproducir audio si existe, y aplicar pequeño "glitch" visual
+        if(amb && amb.canPlayType && !amb.paused){
+          amb.pause(); amb.currentTime = 0; this.textContent = 'Reproducir ambiente';
+        } else {
+          amb.play().catch(()=>{ /* autoplay blocked: usuario debe interactuar, pero ya fue click */ });
+          this.textContent = 'Ambiente activo';
+        }
+        // efecto visual breve
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      });
+
+      closeBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        // volver a la página anterior (si la hay) o minimizar
+        if (history.length>1) history.back(); else window.close();
+      });
+
+      // Añadimos un leve "glow" al cargar para atmósfera
+      window.addEventListener('load', ()=> {
+        document.getElementById('decoded').classList.add('glow');
+        setTimeout(()=>{ document.getElementById('decoded').classList.remove('glow'); }, 2600);
+      });
+    </script>
+  </body>
+</html>

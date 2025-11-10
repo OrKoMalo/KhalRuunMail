@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>[RECUPERADO] Paquete dañado — Sección Ω-7</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+      :root{
+        --bg:#070707; --card:#0b0b0b; --muted:#9a9a9a; --accent:#8a3cc1;
+      }
+      html,body{height:100%; margin:0; background:linear-gradient(180deg,#040204, #071018); color:#eaeaea; font-family:"Times New Roman", serif;}
+      .wrap{min-height:100%; display:flex; align-items:center; justify-content:center; padding:28px;}
+      .card{width:100%; max-width:820px; background:rgba(7,7,7,0.9); border:1px solid rgba(60,30,60,0.12); padding:22px; border-radius:10px; box-shadow:0 10px 40px rgba(0,0,0,0.6);}
+      .header{font-size:13px; color:var(--muted); letter-spacing:1.2px; margin-bottom:12px;}
+      pre{background:#050505; border-radius:6px; padding:16px; font-family: "Courier New", monospace; white-space:pre-wrap; line-height:1.45; color:#e8e8e8; border:1px dashed rgba(80,40,80,0.14);}
+      .warn{color:#c37b00; margin-top:12px; font-size:13px;}
+      .btn{display:inline-flex; gap:10px; align-items:center; margin-top:18px; padding:10px 14px; background:linear-gradient(90deg,#3b2450,#6b2b7a); color:white; text-decoration:none; border-radius:6px; font-weight:700;}
+      .hint{color:var(--muted); font-size:13px; margin-top:10px;}
+      .footer{margin-top:14px; color:#8f8f8f; font-size:12px;}
+      a.btn:active{transform:translateY(1px);}
+      .glitch {
+        display:inline-block;
+        position:relative;
+      }
+      .glitch::after, .glitch::before{
+        content:attr(data-text);
+        position:absolute;
+        left:0; top:0; width:100%;
+        clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+        opacity:0.85;
+        transform:translate(0,0);
+        mix-blend-mode:screen;
+      }
+      .glitch::before{color:#d7c1ff; z-index:-2; transform:translate(-1px,-1px) skewX(-1deg);}
+      .glitch::after{color:#ffd6d6; z-index:-1; transform:translate(1px,1px) skewX(1deg);}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <div class="header">arkneth.records@voidmail.net — Archivo: Ω-Sección_7.null</div>
+
+        <pre>
+⟦TRANSMISIÓN 7-Ω⟧  
+⟦ESTADO: CORRUPTO⟧  
+⟦DECODIFICACIÓN: FALLIDA⟧
+
+“⟊⟟⟊ Ϟa’l Ruun’ah zeth’ahr⟟…  
+Vahl’ka nur aet-thuun ka’resh nahl,  
+dohr vehl’an uth ⟟n khal’nahr suul.
+
+Esh-tu vharra nahr…  
+Esh-tu vharra ⟟n thaal.
+
+⟟’ra keth ul’naath —  
+el pulso aún late entre las luces muertas.
+
+Khal’Ruun na suul aet ∴ omnivahl…  
+en todo plano, en toda mente, en todo código.”
+        </pre>
+
+        <div class="warn">AVISO: Decodificación parcial. El archivo puede contener patrones que afectan la percepción.</div>
+
+        <!-- Botón hacia la traducción alojada localmente en el repo -->
+        <a class="btn" id="btnDecode" href="traduccion_khalruun.html" title="Abrir decodificador (Ark'Neth v0.7)">
+          <span class="glitch" data-text="Intentar decodificar (Ark’Neth v0.7)">Intentar decodificar (Ark’Neth v0.7)</span>
+        </a>
+
+        <div class="footer">
+          Sugerencia: abre este enlace desde un navegador moderno. Si la página no responde, actualiza la pestaña.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // nada peligroso aquí. Dejamos comportamiento simple: el botón lleva a la página.
+      // se añade un pequeño efecto visual al click para que el jugador sienta interacción.
+      document.getElementById('btnDecode').addEventListener('click', function(e){
+        // efecto: pulsacion y pequeño retardo (esto ayuda a que la otra página pueda reproducir audio)
+        this.style.transform = 'scale(0.995)';
+        setTimeout(()=>{ this.style.transform = ''; },150);
+        // allow normal navigation
+      });
+    </script>
+  </body>
+</html>
